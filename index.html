@@ -960,14 +960,63 @@
         </div>
 
         <!-- Sound & Ambient -->
-        <div class="glass-card rounded-[28px] p-4 space-y-3">
-          <h3 class="text-[13px] font-semibold text-slate-400 uppercase tracking-widest">Звук и атмосфера</h3>
+        <div class="glass-card rounded-[28px] p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-[13px] font-semibold text-slate-400 uppercase tracking-widest">Звук и атмосфера</h3>
+            <span id="sound-scheme-hint" class="text-[12px] font-medium" style="color: var(--accent-primary);">Поющие чаши</span>
+          </div>
 
           <div class="grid grid-cols-2 gap-1.5">
-            <button type="button" data-sound="bowl" class="sound-opt py-2 rounded-xl text-[14px] font-medium border transition-[transform,background-color,border-color,color,opacity]">Тибетская чаша</button>
-            <button type="button" data-sound="chime" class="sound-opt py-2 rounded-xl text-[14px] font-medium border transition-[transform,background-color,border-color,color,opacity]">Хрусталь</button>
-            <button type="button" data-sound="tone" class="sound-opt py-2 rounded-xl text-[14px] font-medium border transition-[transform,background-color,border-color,color,opacity]">Чистый тон</button>
-            <button type="button" data-sound="off" class="sound-opt py-2 rounded-xl text-[14px] font-medium border transition-[transform,background-color,border-color,color,opacity]">Без звука</button>
+            <button type="button" data-sound="bowl" class="sound-opt py-2.5 px-2 rounded-xl text-[13.5px] font-medium border transition-[transform,background-color,border-color,color,opacity] active:scale-[0.97]">Тибетская чаша</button>
+            <button type="button" data-sound="breath" class="sound-opt py-2.5 px-2 rounded-xl text-[13.5px] font-medium border transition-[transform,background-color,border-color,color,opacity] active:scale-[0.97]">Дыхание (ветер)</button>
+            <button type="button" data-sound="kalimba" class="sound-opt py-2.5 px-2 rounded-xl text-[13.5px] font-medium border transition-[transform,background-color,border-color,color,opacity] active:scale-[0.97]">Калимба (ноты)</button>
+            <button type="button" data-sound="gong" class="sound-opt py-2.5 px-2 rounded-xl text-[13.5px] font-medium border transition-[transform,background-color,border-color,color,opacity] active:scale-[0.97]">Храмовый гонг</button>
+            <button type="button" data-sound="bamboo" class="sound-opt py-2.5 px-2 rounded-xl text-[13.5px] font-medium border transition-[transform,background-color,border-color,color,opacity] active:scale-[0.97]">Бамбук / дерево</button>
+            <button type="button" data-sound="chime" class="sound-opt py-2.5 px-2 rounded-xl text-[13.5px] font-medium border transition-[transform,background-color,border-color,color,opacity] active:scale-[0.97]">Хрусталь</button>
+          </div>
+          <button type="button" data-sound="off" class="sound-opt w-full py-2 rounded-xl text-[13.5px] font-medium border transition-[transform,background-color,border-color,color,opacity] active:scale-[0.98]">Без звука (только визуал / вибро)</button>
+
+          <!-- Interactive Phase Sound Map (memorize inhale / hold / exhale / pause) -->
+          <div id="sound-preview-card" class="rounded-2xl bg-black/30 border border-white/10 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[13px] font-semibold text-white">Запомни сигналы фаз</div>
+                <div class="text-[12px] text-slate-400">Нажми на фазу, чтобы услышать её</div>
+              </div>
+              <button id="btn-sound-demo-cycle" type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[12.5px] font-semibold text-white hover:bg-white/15 active:scale-[0.95] transition-[transform,background-color]">
+                ▶ Цикл
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" data-preview-phase="0" class="phase-preview-btn text-left p-2.5 rounded-xl bg-white/5 border border-white/10 active:scale-[0.96] transition-[transform,border-color,background-color]">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[13px] font-semibold" style="color: var(--c-in);">↑ Вдох</span>
+                  <span class="text-[12px] text-slate-400">♪</span>
+                </div>
+                <div id="prev-desc-0" class="text-[12px] text-slate-300 mt-0.5 leading-snug">Восходящая чаша</div>
+              </button>
+              <button type="button" data-preview-phase="1" class="phase-preview-btn text-left p-2.5 rounded-xl bg-white/5 border border-white/10 active:scale-[0.96] transition-[transform,border-color,background-color]">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[13px] font-semibold" style="color: var(--c-h1);">◈ Задержка</span>
+                  <span class="text-[12px] text-slate-400">♪</span>
+                </div>
+                <div id="prev-desc-1" class="text-[12px] text-slate-300 mt-0.5 leading-snug">Двойной обертон</div>
+              </button>
+              <button type="button" data-preview-phase="2" class="phase-preview-btn text-left p-2.5 rounded-xl bg-white/5 border border-white/10 active:scale-[0.96] transition-[transform,border-color,background-color]">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[13px] font-semibold" style="color: var(--c-out);">↓ Выдох</span>
+                  <span class="text-[12px] text-slate-400">♪</span>
+                </div>
+                <div id="prev-desc-2" class="text-[12px] text-slate-300 mt-0.5 leading-snug">Нисходящая чаша</div>
+              </button>
+              <button type="button" data-preview-phase="3" class="phase-preview-btn text-left p-2.5 rounded-xl bg-white/5 border border-white/10 active:scale-[0.96] transition-[transform,border-color,background-color]">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[13px] font-semibold" style="color: var(--c-h2);">● Пауза</span>
+                  <span class="text-[12px] text-slate-400">♪</span>
+                </div>
+                <div id="prev-desc-3" class="text-[12px] text-slate-300 mt-0.5 leading-snug">Низкий бас-звон</div>
+              </button>
+            </div>
           </div>
 
           <div class="grid grid-cols-4 gap-1.5">
@@ -1848,11 +1897,49 @@
 
       const SOUND_LABELS = {
         bowl: 'Тибетская чаша',
+        breath: 'Дыхание (ветер)',
+        kalimba: 'Калимба (ноты)',
+        gong: 'Храмовый гонг',
+        bamboo: 'Бамбук / дерево',
         chime: 'Хрусталь',
         tone: 'Чистый тон',
         off: 'Без звука'
       };
-      const SOUND_ORDER = ['bowl', 'chime', 'tone', 'off'];
+      const SOUND_ORDER = ['bowl', 'breath', 'kalimba', 'gong', 'bamboo', 'chime', 'off'];
+      const SOUND_META = {
+        bowl: {
+          hint: 'Резонансные чаши',
+          phases: ['Восходящая чаша (C→G)', 'Двойной мерцающий обертон', 'Нисходящая чаша (G→C)', 'Глубокий бас-колокол']
+        },
+        breath: {
+          hint: 'Как настоящий вдох',
+          phases: ['Подъём воздуха вверх', 'Тихий стеклянный сигнал', 'Мягкий спуск воздуха', 'Тёплая тишина (бас)']
+        },
+        kalimba: {
+          hint: 'Легко запомнить по нотам',
+          phases: ['3 ноты вверх (C–E–G)', 'Высокий двойной звон', '3 ноты вниз (G–E–C)', 'Одна низкая нота (C)']
+        },
+        gong: {
+          hint: 'Дзен-церемония',
+          phases: ['Тёплое раскрытие гонга', 'Тинша (парные тарелочки)', 'Бронзовый гонг вниз', 'Глубокий удар тайко']
+        },
+        bamboo: {
+          hint: 'Тёплое дерево',
+          phases: ['Два стука вверх', 'Мягкая дрожь маримбы', 'Два стука вниз', 'Один глухой стук']
+        },
+        chime: {
+          hint: 'Хрустальная арфа',
+          phases: ['Арпеджио вверх', 'Искристое трезвучие', 'Спуск хрусталя вниз', 'Низкая стеклянная нота']
+        },
+        tone: {
+          hint: 'Классические тона',
+          phases: ['Чистый тон вверх', 'Двойной ровный тон', 'Чистый тон вниз', 'Низкий тон паузы']
+        },
+        off: {
+          hint: 'Без звука',
+          phases: ['Выключено', 'Выключено', 'Выключено', 'Выключено']
+        }
+      };
 
       const AMBIENT_LABELS = { off: 'Выкл', rain: 'Дождь', ocean: 'Океан', om: 'Ом 136Гц' };
       const AMBIENT_ORDER = ['off', 'rain', 'ocean', 'om'];
@@ -2301,10 +2388,12 @@
         return { idx: 0, wrapped: true };
       }
 
-      // ==================== 4. WEB AUDIO ENGINE ====================
+      // ==================== 4. WEB AUDIO ENGINE (Prana Breath–style distinct phase cues) ====================
       const audio = {
         ctx: null,
         ambientNodes: [],
+        noiseBuf: null,
+        demoTimers: [],
         ensureCtx() {
           if (!this.ctx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -2312,55 +2401,215 @@
           }
           if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
         },
-        playPhaseCue(phaseIdx) {
-          const mode = state.prefs.soundMode;
+        getNoiseBuffer() {
+          if (!this.ctx) return null;
+          if (this.noiseBuf && this.noiseBuf.sampleRate === this.ctx.sampleRate) return this.noiseBuf;
+          const len = this.ctx.sampleRate * 2;
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + w * 0.029;
+            b1 = 0.985 * b1 + w * 0.032;
+            b2 = 0.950 * b2 + w * 0.048;
+            data[i] = (b0 + b1 + b2 + w * 0.02) * 2.1;
+          }
+          this.noiseBuf = buf;
+          return buf;
+        },
+        tone(freq, start, dur, vol, type = 'sine', endFreq = null, attack = 0.02) {
+          if (!this.ctx || vol <= 0.0001) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, start);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), start + dur * 0.85);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(vol, start + attack);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(start); osc.stop(start + dur + 0.05);
+        },
+        airSweep(start, dur, vol, fStart, fEnd, q = 1.6) {
+          const buf = this.getNoiseBuffer();
+          if (!this.ctx || !buf || vol <= 0.0001) return;
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.Q.setValueAtTime(q, start);
+          filter.frequency.setValueAtTime(fStart, start);
+          filter.frequency.exponentialRampToValueAtTime(Math.max(60, fEnd), start + dur);
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(vol, start + Math.min(0.14, dur * 0.25));
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          src.connect(filter); filter.connect(gain); gain.connect(this.ctx.destination);
+          src.start(start); src.stop(start + dur + 0.05);
+        },
+        stopDemo() {
+          this.demoTimers.forEach((id) => clearTimeout(id));
+          this.demoTimers = [];
+          document.querySelectorAll('.phase-preview-btn').forEach((b) => {
+            b.style.borderColor = 'rgba(255,255,255,0.1)';
+            b.style.backgroundColor = 'rgba(255,255,255,0.05)';
+          });
+        },
+        playPhaseCue(phaseIdx, overrideMode = null) {
+          const mode = overrideMode || state.prefs.soundMode;
           if (mode === 'off') return;
           this.ensureCtx();
           if (!this.ctx) return;
 
-          const vol = (state.prefs.volume / 100) * 0.18;
+          const base = (state.prefs.volume / 100) * 0.2;
           const now = this.ctx.currentTime;
-          const freqs = [261.63, 392.00, 220.00, 174.61];
-          const freq = freqs[phaseIdx] || 261.63;
+          const idx = Math.max(0, Math.min(3, phaseIdx));
 
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-
+          // 1) Tibetan Singing Bowls — rich harmonic partials + unmistakable contour
           if (mode === 'bowl') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now);
-            const osc2 = this.ctx.createOscillator();
-            const gain2 = this.ctx.createGain();
-            osc2.type = 'sine';
-            osc2.frequency.setValueAtTime(freq * 2.008, now);
-            gain2.gain.setValueAtTime(0.001, now);
-            gain2.gain.exponentialRampToValueAtTime(vol * 0.35, now + 0.08);
-            gain2.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
-            osc2.connect(gain2); gain2.connect(this.ctx.destination);
-            osc2.start(now); osc2.stop(now + 1.55);
-
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(vol, now + 0.06);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.75);
-            osc.connect(gain); gain.connect(this.ctx.destination);
-            osc.start(now); osc.stop(now + 1.8);
-          } else if (mode === 'chime') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq * 2, now);
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(vol * 0.8, now + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
-            osc.connect(gain); gain.connect(this.ctx.destination);
-            osc.start(now); osc.stop(now + 1.0);
-          } else {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now);
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(vol * 0.7, now + 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-            osc.connect(gain); gain.connect(this.ctx.destination);
-            osc.start(now); osc.stop(now + 0.5);
+            if (idx === 0) {
+              // INHALE: rising open fifth C4 -> G4
+              this.tone(261.63, now, 1.4, base * 0.8, 'sine', null, 0.05);
+              this.tone(261.63 * 2.71, now, 0.9, base * 0.16, 'sine', null, 0.04);
+              this.tone(392.00, now + 0.14, 1.5, base * 0.85, 'sine', null, 0.05);
+              this.tone(392.00 * 2.71, now + 0.14, 1.0, base * 0.2, 'sine', null, 0.04);
+            } else if (idx === 1) {
+              // HOLD: shimmering twin suspended bowl A4 + warm binaural beat
+              this.tone(440.00, now, 1.9, base * 0.65, 'sine', null, 0.06);
+              this.tone(442.80, now, 1.9, base * 0.45, 'sine', null, 0.07);
+              this.tone(880.00, now, 1.2, base * 0.18, 'sine', null, 0.05);
+            } else if (idx === 2) {
+              // EXHALE: falling resonant G4 -> C4
+              this.tone(392.00, now, 1.35, base * 0.78, 'sine', null, 0.05);
+              this.tone(261.63, now + 0.16, 1.65, base * 0.88, 'sine', null, 0.07);
+              this.tone(523.25, now + 0.16, 0.95, base * 0.14, 'sine', null, 0.05);
+            } else {
+              // PAUSE: deep grounded temple bowl F3 + sub octave
+              this.tone(174.61, now, 1.95, base * 0.95, 'sine', null, 0.06);
+              this.tone(87.31, now, 1.75, base * 0.45, 'sine', null, 0.07);
+              this.tone(174.61 * 2.02, now, 1.1, base * 0.16, 'sine', null, 0.05);
+            }
+            return;
           }
+
+          // 2) Breath (Wind) — organic filtered air sweep mirroring real inhalation/exhalation
+          if (mode === 'breath') {
+            if (idx === 0) {
+              // INHALE: airy rush rising upward + faint lift sine
+              this.airSweep(now, 0.85, base * 1.1, 260, 1280, 1.8);
+              this.tone(293.66, now, 0.7, base * 0.22, 'sine', 440.00, 0.08);
+            } else if (idx === 1) {
+              // HOLD: gentle still glass ping (no air movement)
+              this.tone(587.33, now, 0.95, base * 0.55, 'sine', null, 0.015);
+              this.tone(880.00, now, 0.85, base * 0.28, 'sine', null, 0.02);
+            } else if (idx === 2) {
+              // EXHALE: warm sigh rushing downward
+              this.airSweep(now, 1.05, base * 1.15, 1180, 195, 1.45);
+              this.tone(392.00, now, 0.9, base * 0.22, 'sine', 220.00, 0.06);
+            } else {
+              // PAUSE: velvet muted sub-thump (empty calm)
+              this.tone(196.00, now, 0.65, base * 0.65, 'sine', 98.00, 0.02);
+              this.airSweep(now, 0.22, base * 0.25, 220, 120, 1.2);
+            }
+            return;
+          }
+
+          // 3) Kalimba — melodic 3-note contour (fastest to memorize by ear!)
+          if (mode === 'kalimba') {
+            if (idx === 0) {
+              // INHALE: ascending C5 - E5 - G5
+              [523.25, 659.25, 783.99].forEach((f, i) => {
+                this.tone(f, now + i * 0.09, 0.55, base * 0.68, 'triangle', null, 0.006);
+                this.tone(f * 2, now + i * 0.09, 0.28, base * 0.16, 'sine', null, 0.005);
+              });
+            } else if (idx === 1) {
+              // HOLD: twin high crystal bell G5 + D6
+              this.tone(783.99, now, 0.95, base * 0.55, 'sine', null, 0.008);
+              this.tone(1174.66, now + 0.04, 0.85, base * 0.35, 'sine', null, 0.008);
+            } else if (idx === 2) {
+              // EXHALE: descending G5 - E5 - C5
+              [783.99, 659.25, 523.25].forEach((f, i) => {
+                this.tone(f, now + i * 0.095, 0.6, base * 0.66, 'triangle', null, 0.008);
+                this.tone(f * 2, now + i * 0.095, 0.25, base * 0.12, 'sine', null, 0.006);
+              });
+            } else {
+              // PAUSE: single grounded low C4 pluck
+              this.tone(261.63, now, 0.85, base * 0.82, 'triangle', 256, 0.006);
+              this.tone(523.25, now, 0.35, base * 0.18, 'sine', null, 0.006);
+            }
+            return;
+          }
+
+          // 4) Temple Gong — Prana Breath classic zen acoustics
+          if (mode === 'gong') {
+            if (idx === 0) {
+              // INHALE: rising bronze swell
+              this.tone(220.00, now, 1.35, base * 0.72, 'sine', 329.63, 0.12);
+              this.tone(440.00, now, 1.1, base * 0.22, 'triangle', 659.25, 0.1);
+            } else if (idx === 1) {
+              // HOLD: Tingsha paired Tibetan cymbals shimmer
+              this.tone(1318.5, now, 1.65, base * 0.34, 'sine', null, 0.005);
+              this.tone(1346.0, now, 1.65, base * 0.26, 'sine', null, 0.005);
+              this.tone(2637.0, now, 0.8, base * 0.1, 'sine', null, 0.004);
+            } else if (idx === 2) {
+              // EXHALE: warm descending bronze gong + breath shimmer
+              this.tone(293.66, now, 1.75, base * 0.8, 'sine', 196.00, 0.04);
+              this.tone(440.49, now, 1.2, base * 0.22, 'sine', 293.66, 0.04);
+              this.airSweep(now, 0.75, base * 0.28, 900, 260, 1.0);
+            } else {
+              // PAUSE: deep taiko / sub-gong strike
+              this.tone(110.00, now, 1.4, base * 1.15, 'sine', 78.00, 0.015);
+              this.tone(220.00, now, 0.45, base * 0.28, 'triangle', 110.00, 0.01);
+            }
+            return;
+          }
+
+          // 5) Bamboo / Wood — warm organic percussion knocks
+          if (mode === 'bamboo') {
+            if (idx === 0) {
+              // INHALE: double ascending hollow knock
+              this.tone(380, now, 0.14, base * 0.88, 'triangle', 320, 0.004);
+              this.tone(540, now + 0.13, 0.18, base * 0.92, 'triangle', 460, 0.004);
+            } else if (idx === 1) {
+              // HOLD: soft resonant marimba tremolo ping
+              this.tone(680, now, 0.42, base * 0.6, 'sine', null, 0.006);
+              this.tone(680, now + 0.18, 0.35, base * 0.3, 'sine', null, 0.01);
+            } else if (idx === 2) {
+              // EXHALE: double descending hollow knock
+              this.tone(500, now, 0.15, base * 0.86, 'triangle', 420, 0.004);
+              this.tone(310, now + 0.15, 0.2, base * 0.9, 'triangle', 245, 0.004);
+            } else {
+              // PAUSE: single deep muted woodblock tap
+              this.tone(215, now, 0.26, base * 0.95, 'triangle', 155, 0.004);
+            }
+            return;
+          }
+
+          // 6) Crystal Chimes — bright glass gliss & sparkling hold
+          if (mode === 'chime') {
+            if (idx === 0) {
+              this.tone(523.25, now, 0.85, base * 0.55, 'sine', null, 0.012);
+              this.tone(783.99, now + 0.11, 1.0, base * 0.6, 'sine', null, 0.012);
+            } else if (idx === 1) {
+              this.tone(783.99, now, 1.25, base * 0.38, 'sine', null, 0.015);
+              this.tone(1046.5, now + 0.03, 1.2, base * 0.34, 'sine', null, 0.015);
+              this.tone(1567.98, now + 0.06, 0.9, base * 0.18, 'sine', null, 0.015);
+            } else if (idx === 2) {
+              this.tone(659.25, now, 0.9, base * 0.55, 'sine', null, 0.015);
+              this.tone(392.00, now + 0.13, 1.15, base * 0.62, 'sine', null, 0.015);
+            } else {
+              this.tone(261.63, now, 1.2, base * 0.72, 'sine', null, 0.02);
+              this.tone(392.00, now, 0.6, base * 0.18, 'sine', null, 0.02);
+            }
+            return;
+          }
+
+          // Legacy fallback ('tone')
+          const freqs = [261.63, 392.00, 220.00, 174.61];
+          const endFreqs = [392.00, null, 174.61, 130.81];
+          this.tone(freqs[idx], now, idx === 1 ? 0.65 : 0.48, base * 0.75, 'sine', endFreqs[idx], 0.03);
         },
         playTick() {
           if (!state.prefs.metronome) return;
@@ -3454,7 +3703,17 @@
         const isOff = state.prefs.soundMode === 'off';
         document.getElementById('icon-sound-on').classList.toggle('hidden', isOff);
         document.getElementById('icon-sound-off').classList.toggle('hidden', !isOff);
-        document.getElementById('quick-sound-label').textContent = SOUND_LABELS[state.prefs.soundMode];
+        document.getElementById('quick-sound-label').textContent = SOUND_LABELS[state.prefs.soundMode] || 'Тибетская чаша';
+
+        const meta = SOUND_META[state.prefs.soundMode] || SOUND_META.bowl;
+        const hintEl = document.getElementById('sound-scheme-hint');
+        if (hintEl) hintEl.textContent = meta.hint;
+        for (let i = 0; i < 4; i++) {
+          const dEl = document.getElementById('prev-desc-' + i);
+          if (dEl) dEl.textContent = meta.phases[i];
+        }
+        const previewCard = document.getElementById('sound-preview-card');
+        if (previewCard) previewCard.classList.toggle('opacity-50', isOff);
 
         const ambOn = state.prefs.ambientMode !== 'off';
         document.getElementById('quick-ambient-label').textContent = 'Фон: ' + AMBIENT_LABELS[state.prefs.ambientMode];
@@ -3921,11 +4180,60 @@
 
       document.querySelectorAll('.sound-opt').forEach((b) => {
         b.addEventListener('click', () => {
+          audio.stopDemo();
           state.prefs.soundMode = b.dataset.sound;
           savePrefs();
           renderVisualSettingsUI();
-          if (state.prefs.soundMode !== 'off') audio.playPhaseCue(0);
+          if (state.prefs.soundMode !== 'off') {
+            audio.playPhaseCue(0);
+            showToast('Звук: ' + SOUND_LABELS[state.prefs.soundMode]);
+          }
         });
+      });
+
+      // Interactive phase sound preview buttons + full cycle demo
+      function highlightPreviewPhase(phaseIdx) {
+        const theme = THEMES[state.prefs.themeId] || THEMES.cosmos;
+        const col = theme.phases[phaseIdx] || theme.primary;
+        document.querySelectorAll('.phase-preview-btn').forEach((b) => {
+          const on = Number(b.dataset.previewPhase) === phaseIdx;
+          b.style.borderColor = on ? col : 'rgba(255,255,255,0.1)';
+          b.style.backgroundColor = on ? hexToRgba(col, 0.16) : 'rgba(255,255,255,0.05)';
+        });
+      }
+
+      document.querySelectorAll('.phase-preview-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          audio.stopDemo();
+          const idx = Number(btn.dataset.previewPhase);
+          const mode = state.prefs.soundMode === 'off' ? 'bowl' : state.prefs.soundMode;
+          if (state.prefs.soundMode === 'off') {
+            showToast('Выбери схему звука выше (пример: Тибетская чаша)');
+          }
+          highlightPreviewPhase(idx);
+          audio.playPhaseCue(idx, mode);
+          if (state.prefs.vibrate) triggerHaptic();
+          const tid = setTimeout(() => audio.stopDemo(), 900);
+          audio.demoTimers.push(tid);
+        });
+      });
+
+      document.getElementById('btn-sound-demo-cycle').addEventListener('click', () => {
+        audio.stopDemo();
+        const mode = state.prefs.soundMode === 'off' ? 'bowl' : state.prefs.soundMode;
+        if (state.prefs.soundMode === 'off') {
+          showToast('Пример: Тибетская чаша (Вдох → Задержка → Выдох → Пауза)');
+        }
+        [0, 1, 2, 3].forEach((idx, step) => {
+          const tid = setTimeout(() => {
+            highlightPreviewPhase(idx);
+            audio.playPhaseCue(idx, mode);
+            if (state.prefs.vibrate && window.StudioFeedback) window.StudioFeedback.phase(idx);
+          }, step * 1150);
+          audio.demoTimers.push(tid);
+        });
+        const endId = setTimeout(() => audio.stopDemo(), 4 * 1150 + 400);
+        audio.demoTimers.push(endId);
       });
 
       document.querySelectorAll('.amb-opt').forEach((b) => {
