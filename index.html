@@ -1747,6 +1747,79 @@
       padding: 24px;
     }
     #global-drop-overlay.is-visible { display: flex; }
+
+    /* High-specificity Fullscreen Stage Override (beats html[data-ui] & desktop clamp() rules) */
+    #lc-view-page.hidden,
+    #lc-view-rsvp.hidden {
+      display: none !important;
+    }
+    html[data-ui] #visualizer-stage.zen-stage-fullscreen,
+    html[data-ui] #oc-stage-container.zen-stage-fullscreen,
+    html[data-ui] #lc-reader-stage.zen-stage-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      margin: 0 !important;
+      width: 100vw !important;
+      max-width: none !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      max-height: none !important;
+      border-radius: 0 !important;
+      border: none !important;
+      z-index: 60 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    html[data-ui] #lc-reader-stage.zen-stage-fullscreen #lc-stage-topbar {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    html[data-ui] #lc-reader-stage.zen-stage-fullscreen #lc-view-page {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      width: 100% !important;
+      max-width: 820px !important;
+      margin: 0 auto !important;
+      padding-top: 12px !important;
+    }
+    html[data-ui] #lc-reader-stage.zen-stage-fullscreen #lc-page-content {
+      max-height: none !important;
+      height: auto !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      font-size: clamp(19px, 2.2vw, 23px) !important;
+      line-height: 1.75 !important;
+      padding: 8px 6px !important;
+    }
+    html[data-ui] #lc-reader-stage.zen-stage-fullscreen #lc-view-rsvp {
+      flex: 1 1 auto !important;
+      width: 100% !important;
+      max-width: 960px !important;
+      margin: 0 auto !important;
+    }
+    html[data-ui] #lc-reader-stage.zen-stage-fullscreen .lc-reticle-frame {
+      padding: 40px 16px !important;
+    }
+    html[data-ui] #lc-reader-stage.zen-stage-fullscreen .lc-rsvp-grid {
+      --lc-rsvp-size: clamp(38px, 8.5vw, 72px) !important;
+    }
+    html[data-ui] #lc-reader-stage.zen-stage-fullscreen #lc-context-strip {
+      max-width: 720px !important;
+      font-size: 16px !important;
+    }
+    html[data-ui] #lc-reader-stage.zen-stage-fullscreen #lc-fs-controls {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-top: 12px;
+    }
+    @media (min-width: 1024px) {
+      html[data-ui] #lc-reader-stage:not(.zen-stage-fullscreen) #lc-page-content {
+        max-height: clamp(260px, 34dvh, 380px) !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-[100dvh] flex flex-col items-center justify-between selection:bg-sky-500/30">
@@ -10160,6 +10233,7 @@
         document.getElementById('lc-icon-fs-open').classList.toggle('hidden', isFullscreen);
         document.getElementById('lc-icon-fs-close').classList.toggle('hidden', !isFullscreen);
         document.getElementById('lc-fs-controls').classList.toggle('hidden', !isFullscreen);
+        window.dispatchEvent(new Event('resize'));
       }
 
       function jumpWords(delta) {
